@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV &mdash; N Hanish Choudhury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #081627;
+      --bg2: #0a1f38;
+      --teal: #00d4aa;
+      --white: #ffffff;
+      --gray: #8a9ab5;
+      --card-bg: rgba(13, 37, 69, 0.8);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      min-height: 100vh;
+      padding: 0 0 60px;
+    }
+    .cv-topbar {
+      background: rgba(8,22,39,0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+    .cv-topbar a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .cv-topbar a:hover { color: var(--white); }
+    .cv-save-btn {
+      background: var(--teal);
+      color: #081627;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+    .cv-save-btn:hover { background: #00b891; }
+    .cv-wrap {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 0 24px;
+    }
+    .cv-header {
+      text-align: center;
+      padding: 40px 40px 32px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px 20px 0 0;
+      border-bottom: none;
+    }
+    .cv-avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 3px solid var(--teal);
+      margin-bottom: 16px;
+    }
+    .cv-name { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 6px; }
+    .cv-title { font-size: 15px; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+    .cv-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--gray);
+    }
+    .cv-contact-row a { color: var(--gray); text-decoration: none; }
+    .cv-contact-row a:hover { color: var(--teal); }
+    .cv-body {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 0 0 20px 20px;
+      padding: 36px 40px;
+    }
+    .cv-section { margin-bottom: 36px; }
+    .cv-section:last-child { margin-bottom: 0; }
+    .cv-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0,212,170,0.2);
+    }
+    .cv-profile-text {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.75;
+    }
+    .cv-edu-item { margin-bottom: 18px; }
+    .cv-edu-item:last-child { margin-bottom: 0; }
+    .cv-edu-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+    .cv-edu-title { font-size: 15px; font-weight: 700; }
+    .cv-edu-year { font-size: 12px; color: var(--teal); font-weight: 600; }
+    .cv-edu-sub { font-size: 13px; color: var(--gray); }
+    .cv-edu-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(0,212,170,0.12);
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .cv-skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cv-skill-chip {
+      background: rgba(0,212,170,0.1);
+      border: 1px solid rgba(0,212,170,0.18);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 9999px;
+    }
+    .cv-cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .cv-cert-item:last-child { border-bottom: none; }
+    .cv-cert-icon { font-size: 18px; flex-shrink: 0; }
+    .cv-cert-title { font-size: 14px; font-weight: 600; }
+    .cv-cert-type { font-size: 12px; color: var(--gray); }
+    .cv-lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .cv-lang-item {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .cv-lang-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+    .cv-lang-level { font-size: 11px; color: var(--teal); font-weight: 600; }
+    @media print {
+      body { background: white; color: black; }
+      .cv-topbar { display: none; }
+      .cv-header, .cv-body { background: white; border-color: #ddd; }
+      .cv-name, .cv-section-title, .cv-lang-level, .cv-title { color: #005577 !important; }
+      .cv-profile-text, .cv-edu-sub, .cv-cert-type, .cv-contact-row, .cv-edu-year { color: #555 !important; }
+      .cv-skill-chip, .cv-cert-badge, .cv-edu-badge { background: #eef8f5 !important; color: #005577 !important; border-color: #aaddd0 !important; }
+      .cv-lang-item { background: #f5f5f5 !important; }
+      .cv-lang-name { color: black !important; }
+    }
+    @media (max-width: 600px) {
+      .cv-body { padding: 24px 20px; }
+      .cv-header { padding: 28px 20px 24px; }
+      .cv-edu-header { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv-topbar">
+    <a href="index.html">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back
+    </a>
+    <button class="cv-save-btn" onclick="window.print()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Save as PDF
+    </button>
+  </div>
+
+  <div class="cv-wrap">
+    <div class="cv-header">
+      <img src="https://portfolio-showcase--hanishch15.replit.app/profile.jpg" alt="N Hanish Choudhury" class="cv-avatar" />
+      <div class="cv-name">N Hanish Choudhury</div>
+      <div class="cv-title">Computer Science Engineer &mdash; B.Tech CSE, 2nd Year</div>
+      <div class="cv-contact-row">
+        <a href="tel:+917008958698">+91 7008958698</a>
+        <span>|</span>
+        <a href="mailto:choudhury7735@gmail.com">choudhury7735@gmail.com</a>
+        <span>|</span>
+        <span>Rayagada, Odisha, India</span>
+      </div>
+    </div>
+
+    <div class="cv-body">
+
+      <div class="cv-section">
+        <div class="cv-section-title">Profile</div>
+        <p class="cv-profile-text">
+          Organized and proactive B.Tech CSE student (2nd Year) at MITS, Rayagada. Cybersecurity certified, project-management qualified, and multilingual (5 languages). Known for taking ownership of challenges, communicating effectively across teams, and delivering results with a structured, methodical approach. Actively seeking internships and entry-level opportunities in technology.
+        </p>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Education</div>
+
+        <div class="cv-edu-item">
+          <div class="cv-edu-header">
+            <span class="cv-edu-title">B.Tech &mdash; Computer Science Engineering</span>
+            <span class="cv-edu-year">2024 &ndash; 2028</span>
+          </div>
+          <div class="cv-edu-sub">MITS, Rayagada</div>
+          <span class="cv-edu-badge">Currently Enrolled (2nd Year)</span>
+        </div>
+
+        <div class="cv-edu-item">
+          <div class="cv-edu-header">
+            <span class="cv-edu-title">Intermediate (+2)</span>
+            <span class="cv-edu-year">2022 &ndash; 2024</span>
+          </div>
+          <div class="cv-edu-sub">Autonomous College, Rayagada</div>
+        </div>
+
+        <div class="cv-edu-item">
+          <div class="cv-edu-header">
+            <span class="cv-edu-title">10th &mdash; Secondary School Certificate (SSC)</span>
+            <span class="cv-edu-year">2021 &ndash; 2022</span>
+          </div>
+          <div class="cv-edu-sub">SVVM, Rayagada</div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Technical Skills</div>
+        <div class="cv-skills-list">
+          <span class="cv-skill-chip">C / C++</span>
+          <span class="cv-skill-chip">Java</span>
+          <span class="cv-skill-chip">Python</span>
+          <span class="cv-skill-chip">Databases</span>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Certifications</div>
+        <div class="cv-cert-item">
+          <span class="cv-cert-icon">&#128172;</span>
+          <div>
+            <div class="cv-cert-title">Business English Communication</div>
+            <div class="cv-cert-type">Certified Course</div>
+          </div>
+        </div>
+        <div class="cv-cert-item">
+          <span class="cv-cert-icon">&#128274;</span>
+          <div>
+            <div class="cv-cert-title">Fundamentals of Cyber Security</div>
+            <div class="cv-cert-type">Security Certification</div>
+          </div>
+        </div>
+        <div class="cv-cert-item">
+          <span class="cv-cert-icon">&#128737;</span>
+          <div>
+            <div class="cv-cert-title">Specialization on Cybersecurity</div>
+            <div class="cv-cert-type">Advanced Certification</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Languages</div>
+        <div class="cv-lang-grid">
+          <div class="cv-lang-item"><div class="cv-lang-name">Odia</div><div class="cv-lang-level">Native</div></div>
+          <div class="cv-lang-item"><div class="cv-lang-name">English</div><div class="cv-lang-level">Fluent</div></div>
+          <div class="cv-lang-item"><div class="cv-lang-name">Hindi</div><div class="cv-lang-level">Fluent</div></div>
+          <div class="cv-lang-item"><div class="cv-lang-name">Telugu</div><div class="cv-lang-level">Conversational</div></div>
+          <div class="cv-lang-item"><div class="cv-lang-name">Bengali</div><div class="cv-lang-level">Understandable</div></div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Professional Skills</div>
+        <div class="cv-skills-list">
+          <span class="cv-skill-chip">Creative Thinking</span>
+          <span class="cv-skill-chip">Data Typing</span>
+          <span class="cv-skill-chip">Project Management</span>
+          <span class="cv-skill-chip">Technical Management</span>
+          <span class="cv-skill-chip">Team Collaboration</span>
+          <span class="cv-skill-chip">Adaptability</span>
+          <span class="cv-skill-chip">Self-Starter</span>
+          <span class="cv-skill-chip">Detail-Oriented</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
